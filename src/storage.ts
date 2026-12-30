@@ -1,0 +1,38 @@
+import Storage from 'expo-sqlite/kv-store';
+import { Language } from './texts';
+
+// one diary entry
+export type Entry = {
+  id: number;    // time + number
+  pain?: number; // 0, 1, 2 or 3
+  med?: string;
+};
+
+export type Data = {
+  entries: Entry[];
+  meds: string[];
+  background: string;
+  textColor: string;
+  language: Language;
+};
+
+export const startData: Data = {
+  entries: [],
+  meds: [],
+  background: '#262b28',
+  textColor: '#ddd8c6',
+  language: 'ru',
+};
+
+export async function load(): Promise<Data> {
+  const saved = await Storage.getItem('hush');
+  if (saved === null) {
+    return startData;
+  }
+  // take new settings from startData
+  return { ...startData, ...JSON.parse(saved) };
+}
+
+export async function save(data: Data) {
+  await Storage.setItem('hush', JSON.stringify(data));
+}
