@@ -90,3 +90,12 @@ export function Field({ colors, value, onChange, placeholder }: FieldProps) {
     />
   );
 }
+
+// going back from settings submenu
+export function Back({ colors, title, onPress }: { colors: Colors; title: string; onPress: () => void}) {
+  return (
+    <Pressable accessibilityRole="button" onPress={onPress} style={styles.back}>
+      <Text style={[styles.rowTitle, { color: colors.muted }]}>{'< ' + title}</Text>
+    </Pressable>
+  );
+}

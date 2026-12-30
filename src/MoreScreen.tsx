@@ -14,9 +14,11 @@ type Props = {
 };
 
 const themes = [
-  { name: 'dark', background: '#262b28', text: '#ddd8c6' },
+  { name: 'dark',  background: '#262b28', text: '#ddd8c6' },
   { name: 'light', background: '#e9e5d8', text: '#2a2f2b' },
-  { name: 'lavender', background: '#2b2a33', text: '#d9d6e3' },
+  { name: 'green', background: '#0c3b2e', text: '#7db386' },
+  { name: 'cyan',  background: '#032f30', text: '#1ab0b6' },
+  { name: 'pink',  background: '#2a141e', text: '#c75a8a' },
 ] as const;
 
 function isColor(colorUserWantsToUse: string) {
@@ -33,7 +35,7 @@ export function MoreScreen({ colors, t, language, setColors, setLanguage }: Prop
       setError('badColor');
       return;
     }
-    
+
     // nevidimka
     if (contrast(background, text) < 3) {
       setError('lowContrast');

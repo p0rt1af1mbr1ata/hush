@@ -5,13 +5,13 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { contrast, makeColors } from './src/colors';
 import { DiaryScreen } from './src/DiaryScreen';
 import { MedsScreen } from './src/MedsScreen';
-import { MoreScreen } from './src/MoreScreen';
+import { SettingsScreen } from './src/SettingsScreen';
 import { Data, load, save, startData } from './src/storage';
 import { Language, languages } from './src/texts';
 import { TodayScreen } from './src/TodayScreen';
 import { styles } from './src/App.styles';
 
-const tabs = ['now', 'diary', 'meds', 'more'] as const;
+const tabs = ['now', 'diary', 'meds', 'settings'] as const;
 type Tab = (typeof tabs)[number];
 
 export default function App() {
@@ -67,10 +67,10 @@ export default function App() {
   const colors = makeColors(data.background, data.textColor);
   const t = languages[data.language];
 
-  // show empty blakc screen
+  // show empty black screen
   if (!loaded) {
-    return <View style={[styles.screen, { backgroundColor: data.background }]} />;
-  }
+      return <View style={[styles.screen, { backgroundColor: data.background }]} />;
+    }
 
   const statusBar = contrast(data.background, '#000000') > 7 ? 'dark' : 'light';
 
@@ -94,8 +94,8 @@ export default function App() {
                 addDose={addDose}
               />
             )}
-            {tab === 'more' && (
-              <MoreScreen
+            {tab === 'settings' && (
+              <SettingsScreen
                 colors={colors}
                 t={t}
                 language={data.language}

@@ -1,21 +1,21 @@
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
-  title: { 
-      fontSize: 28, 
-      fontWeight: '600', 
-      marginBottom: 8 
+  title: {
+      fontSize: 28,
+      fontWeight: '600',
+      marginBottom: 8
   },
 
-  note: { 
-      fontSize: 14, 
-      lineHeight: 20 
+  note: {
+      fontSize: 14,
+      lineHeight: 20
   },
 
-  card: { 
-      borderRadius: 20, 
-      padding: 6, 
-      marginTop: 12 
+  card: {
+      borderRadius: 20,
+      padding: 6,
+      marginTop: 12
   },
 
   row: {
@@ -28,39 +28,47 @@ export const styles = StyleSheet.create({
     gap: 12,
   },
 
-  rowTitle: { 
-      flex: 1, 
-      fontSize: 18 
+  rowTitle: {
+      flex: 1,
+      fontSize: 18
   },
 
-  bars: { 
-      flexDirection: 'row', 
-      alignItems: 'flex-end', 
+  bars: {
+      flexDirection: 'row',
+      alignItems: 'flex-end',
       gap: 4 },
 
-  bar: { 
-      width: 6, 
-      borderRadius: 3 
+  bar: {
+      width: 6,
+      borderRadius: 3
   },
 
-  button: { 
-      borderRadius: 16, 
-      minHeight: 56, 
-      alignItems: 'center', 
-      justifyContent: 'center', 
-      marginTop: 12 
+  button: {
+      borderRadius: 16,
+      minHeight: 56,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginTop: 12
   },
 
-  buttonText: { 
-      fontSize: 18, 
-      fontWeight: '600' 
+  buttonText: {
+      fontSize: 18,
+      fontWeight: '600'
   },
 
-  field: { 
-      borderRadius: 16, 
-      minHeight: 56, 
-      paddingHorizontal: 16, 
-      fontSize: 18, 
-      marginTop: 12 
+  field: {
+      borderRadius: 16,
+      minHeight: 56,
+      paddingHorizontal: 16,
+      fontSize: 18,
+      marginTop: 12
   },
+
+  back: {
+      flexDirection: 'row',
+      minHeight: 48,
+      alignItems: 'center',
+      marginBottom: 8
+  },
+
 });
