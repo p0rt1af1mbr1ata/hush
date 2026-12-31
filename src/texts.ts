@@ -200,5 +200,5 @@ const de: Texts = {
   lowContrast: 'Der Text wäre kaum lesbar. Wähle Farben mit mehr Kontrast.',
 };
 
-export const languages = { ru, en, es };
+export const languages = { ru, en, es, de };
 export type Language = keyof typeof languages;
