@@ -10,31 +10,32 @@ export const styles = StyleSheet.create({
   grid: {
       flexDirection: 'row',
       flexWrap: 'wrap',
-      justifyContent: 'space-between'
+      gap: 10,
+      marginTop: 12,
   },
 
-  title: {
-      width: '48%',
+  tile: {
+      width: '31%',
       borderWidth: 3,
-      borderRadius: 20,
-      padding: 16,
-      marginTop: 12
+      borderRadius: 18,
+      padding: 12,
+      marginTop: 12,
   },
 
   sample: {
       fontSize: 28,
-      fontWeight: '600'
+      fontWeight: '600',
   },
 
   name: {
-    fontSize: 18
+    fontSize: 18,
   },
 
   preview: {
       borderWidth: 3,
       borderRadius: 20,
       padding: 16,
-      marginTop: 12
+      marginTop: 12,
   },
   
 });
