@@ -76,7 +76,7 @@ export function ColorsMenu({ colors, t, setColors }: Props) {
       <Field colors={colors} value={text} onChange={setText} placeholder={t.textColor} />
       { /* example will be shown when user chose both colors */}
       {isColor(background) && isColor(text) && (
-        <View style={[styles.tile, styles.preview { backgroundColor: background, borderColor: colors.press }]}>
+        <View style={[styles.tile, styles.preview, { backgroundColor: background, borderColor: colors.press }]}>
           <Text style={[styles.name, { color: text }]}>{t.ownColors}</Text>
         </View>
       )}
