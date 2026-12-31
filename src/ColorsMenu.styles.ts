@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
   title: {
       width: '48%',
       borderWidth: 3,
-      borderRadius: 10,
+      borderRadius: 20,
       padding: 16,
       marginTop: 12
   },
@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
 
   preview: {
       borderWidth: 3,
-      borderRadius: 10,
+      borderRadius: 20,
       padding: 16,
       marginTop: 12
   },
