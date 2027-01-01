@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { contrast, makeColors } from './src/colors';
-import { DiaryScreen } from './src/DiaryScreen';
+import { CalendarScreen } from './src/CalendarScreen';
 import { MedsScreen } from './src/MedsScreen';
 import { SettingsScreen } from './src/SettingsScreen';
-import { Data, load, save, startData } from './src/storage';
+import { Data, Entry, load, NewEntry, save, startData } from './src/storage';
 import { Language, languages } from './src/texts';
 import { TodayScreen } from './src/TodayScreen';
 import { styles } from './src/App.styles';
@@ -43,17 +43,23 @@ export default function App() {
     }
   }, [data, loaded]);
 
-  function addPain(pain: number) {
-    const entry = { id: Date.now(), pain: pain };
-    setData({ ...data, entries: [entry, ...data.entries] });
-    return entry.id;
+  // day is only needed when adding from the calendar
+  function addEntry(fields: NewEntry, day?: Date) {
+    const now = new Date();
+    let id = now.getTime();
+    let noTime = false;
+    if (day && day.toDateString() !== now.toDateString()) {
+      // real time is unknown, so by default put it around noon of that day
+      id = new Date(day.getFullYear(), day.getMonth(), day.getDate(), 12).getTime() + (id % 3600000);
+      noTime = true;
+    }
+    const entry: Entry = { ...fields, id, ...(noTime && { noTime }) };
+    setData((old) => ({ ...old, entries: [entry, ...old.entries].sort((x, y) => y.id - x.id) }));
+    return id;
   }
 
-  function addDose(med: string) {
-    const entry = { id: Date.now(), med: med };
-    setData({ ...data, entries: [entry, ...data.entries] });
-    return entry.id;
-  }
+  const addPain = (pain: number) => addEntry({ pain });
+  const addDose = (med: string) => addEntry({ med });
 
   function deleteEntry(id: number) {
     setData({ ...data, entries: data.entries.filter((e) => e.id !== id) });
@@ -107,7 +113,14 @@ export default function App() {
           <ScrollView key={tab} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
             {tab === 'now' && <TodayScreen colors={colors} t={t} addPain={addPain} deleteEntry={deleteEntry} />}
             {tab === 'diary' && (
-              <DiaryScreen colors={colors} t={t} entries={data.entries} deleteEntry={deleteEntry} />
+              <CalendarScreen
+                colors={colors}
+                t={t}
+                entries={data.entries}
+                meds={data.meds}
+                addEntry={addEntry}
+                deleteEntry={deleteEntry}
+              />
             )}
             {tab === 'meds' && (
               <MedsScreen

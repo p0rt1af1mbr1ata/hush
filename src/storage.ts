@@ -6,7 +6,11 @@ export type Entry = {
   id: number;    // time + number
   pain?: number; // 0, 1, 2 or 3
   med?: string;
+  symptom?: number; // index in texts symptoms
+  noTime?: boolean; // added later for a past day
 };
+
+export type NewEntry = Omit<Entry, 'id' | 'noTime'>;
 
 export type Data = {
   entries: Entry[];
