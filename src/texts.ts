@@ -102,7 +102,7 @@ const en: Texts = {
 
 const es: Texts = {
   name: 'Español',
-  locale: 'en-ES',
+  locale: 'es-ES',
   now: 'Ahora',
   settings: 'Ajustes',
   back: 'Atrás',
