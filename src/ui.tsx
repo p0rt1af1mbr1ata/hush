@@ -1,7 +1,26 @@
-import { ReactNode } from 'react';
-import { Pressable, Text, TextInput, View } from 'react-native';
+import { createContext, ReactNode, useContext } from 'react';
+import { Modal, Pressable, StyleSheet, Text as NativeText, TextInput, TextProps, View } from 'react-native';
 import { Colors } from './colors';
 import { styles } from './ui.styles';
+
+// may be 1, 1.25 or 1.5 
+export const TextScale = createContext(1);
+
+// same as usual text but might be bigger if user wants
+export function Text({ style, ...props }: TextProps) {
+  const scale = useContext(TextScale);
+  const flat = StyleSheet.flatten(style) ?? {};
+  return (
+    <NativeText
+      {...props}
+      style={[
+        flat,
+        { fontSize: (flat.fontSize ?? 14) * scale },
+        flat.lineHeight !== undefined && { lineHeight: flat.lineHeight * scale },
+      ]}
+    />
+  );
+}
 
 export function Title({ colors, children }: { colors: Colors; children: string }) {
   return <Text style={[styles.title, { color: colors.text }]}>{children}</Text>;
@@ -46,7 +65,8 @@ export function Row({ colors, title, right, level, selected, onPress, onLongPres
               key={n}
               style={[
                 styles.bar,
-                { height: 6 + n * 5, backgroundColor: n <= level ? colors.text : colors.press },
+                { height: 6 + n * 5, backgroundColor: n <= level ? colors.text : colors.muted },
+                n > level && styles.emptyBar,
               ]}
             />
           ))}
@@ -79,9 +99,10 @@ type FieldProps = {
 };
 
 export function Field({ colors, value, onChange, placeholder }: FieldProps) {
+  const scale = useContext(TextScale);
   return (
     <TextInput
-      style={[styles.field, { color: colors.text, backgroundColor: colors.card }]}
+      style={[styles.field, { color: colors.text, backgroundColor: colors.card, fontSize: 18 * scale }]}
       value={value}
       onChangeText={onChange}
       placeholder={placeholder}
@@ -97,5 +118,34 @@ export function Back({ colors, title, onPress }: { colors: Colors; title: string
     <Pressable accessibilityRole="button" onPress={onPress} style={styles.back}>
       <Text style={[styles.rowTitle, { color: colors.muted }]}>{'< ' + title}</Text>
     </Pressable>
+  );
+}
+
+type ConfirmProps = {
+  colors: Colors;
+  visible: boolean;
+  title: string;
+  keep: string;
+  remove: string;
+  onKeep: () => void;
+  onRemove: () => void;
+};
+
+// system alerts might be too bright
+// it is a very big deal during an attack,
+// so new confirmation menu would be better
+export function Confirm({ colors, visible, title, keep, remove, onKeep, onRemove }: ConfirmProps) {
+  return (
+    <Modal visible={visible} transparent animationType="none" statusBarTranslucent navigationBarTranslucent onRequestClose={onKeep}>
+      <View style={[styles.shade, { backgroundColor: colors.background }]}>
+        <View style={[styles.dialog, { backgroundColor: colors.card }]}>
+          <Text style={[styles.dialogTitle, { color: colors.text }]}>{title}</Text>
+          <Button colors={colors} title={keep} onPress={onKeep} />
+          <Pressable accessibilityRole="button" onPress={onRemove} style={[styles.button, { borderWidth: 1, borderColor: colors.muted }]}>
+            <Text style={[styles.buttonText, { color: colors.text }]}>{remove}</Text>
+          </Pressable>
+        </View>
+      </View>
+    </Modal>
   );
 }

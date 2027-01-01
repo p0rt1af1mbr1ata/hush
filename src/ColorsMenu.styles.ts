@@ -22,6 +22,11 @@ export const styles = StyleSheet.create({
       marginTop: 12,
   },
 
+  // two in a row for big text
+  wideTile: {
+      width: '47%',
+  },
+
   sample: {
       fontSize: 28,
       fontWeight: '600',

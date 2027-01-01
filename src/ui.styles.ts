@@ -8,8 +8,8 @@ export const styles = StyleSheet.create({
   },
 
   note: {
-      fontSize: 14,
-      lineHeight: 20
+      fontSize: 16,
+      lineHeight: 22
   },
 
   card: {
@@ -62,6 +62,27 @@ export const styles = StyleSheet.create({
       paddingHorizontal: 16,
       fontSize: 18,
       marginTop: 12
+  },
+
+  emptyBar: {
+      opacity: 0.35
+  },
+
+  shade: {
+      flex: 1,
+      justifyContent: 'center',
+      padding: 24
+  },
+
+  dialog: {
+      borderRadius: 20,
+      padding: 20
+  },
+
+  dialogTitle: {
+      fontSize: 22,
+      fontWeight: '600',
+      marginBottom: 8
   },
 
   back: {

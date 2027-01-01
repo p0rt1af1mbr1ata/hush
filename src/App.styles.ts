@@ -26,6 +26,20 @@ export const styles = StyleSheet.create({
       paddingHorizontal: 8 
   },
 
+  // two rows for big text, so words are not cut
+  bigTabs: {
+      flexWrap: 'wrap'
+  },
+
+  bigTab: {
+      flexBasis: '40%'
+  },
+
+  error: {
+      justifyContent: 'center',
+      padding: 24
+  },
+
   tabText: { 
       fontSize: 14, 
       fontWeight: '600' 

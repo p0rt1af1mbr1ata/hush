@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { useContext, useState } from 'react';
+import { Pressable, View } from 'react-native';
 import { Colors, contrast } from './colors';
 import { styles } from './ColorsMenu.styles';
 import { Texts } from './texts';
 import { darkThemes, lightThemes, Theme } from './themes';
-import { Button, Field, Note, Title } from './ui';
+import { Button, Field, Note, Text, TextScale, Title } from './ui';
 
 type Props = {
   colors: Colors;
@@ -17,6 +17,7 @@ function isColor(colorUserWantsToUse: string) {
 }
 
 export function ColorsMenu({ colors, t, setColors }: Props) {
+  const scale = useContext(TextScale);
   const [background, setBackground] = useState('');
   const [text, setText] = useState('');
   const [error, setError] = useState<'' | 'badColor' | 'lowContrast'>('');
@@ -49,6 +50,7 @@ export function ColorsMenu({ colors, t, setColors }: Props) {
               onPress={() => setColors(theme.background, theme.text)}
               style={[
                 styles.tile,
+                scale > 1 && styles.wideTile,
                 { backgroundColor: theme.background, borderColor: selected ? colors.text : colors.press },
               ]}
             >

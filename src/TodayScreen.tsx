@@ -2,12 +2,13 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { Colors } from './colors';
 import { Texts } from './texts';
-import { Card, Note, Row, Title } from './ui';
+import { Button, Card, Note, Row, Title } from './ui';
 
 type Props = {
   colors: Colors;
   t: Texts;
-  addPain: (level: number) => void;
+  addPain: (level: number) => number;
+  deleteEntry: (id: number) => void;
 };
 
 // pain levels
@@ -17,13 +18,19 @@ type Props = {
 // 3 = severe pain
 const levels = [3, 2, 1, 0];
 
-export function TodayScreen({ colors, t, addPain }: Props) {
+export function TodayScreen({ colors, t, addPain, deleteEntry }: Props) {
   // -1 is nothing pressed
   const [last, setLast] = useState(-1);
+  const [lastId, setLastId] = useState(0);
 
   function write(level: number) {
-    addPain(level);
+    setLastId(addPain(level));
     setLast(level);
+  }
+
+  function undo() {
+    deleteEntry(lastId);
+    setLast(-1);
   }
 
   return (
@@ -42,6 +49,7 @@ export function TodayScreen({ colors, t, addPain }: Props) {
           />
         ))}
       </Card>
+      {last !== -1 && <Button colors={colors} title={t.undo} onPress={undo} />}
     </View>
   );
 }

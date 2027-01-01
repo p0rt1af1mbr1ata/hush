@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Alert, View } from 'react-native';
+import { View } from 'react-native';
 import { Colors } from './colors';
 import { Texts } from './texts';
-import { Button, Card, Field, Note, Row, Title } from './ui';
+import { Button, Card, Confirm, Field, Note, Row, Title } from './ui';
 
 type Props = {
   colors: Colors;
@@ -10,12 +10,14 @@ type Props = {
   meds: string[];
   addMed: (name: string) => void;
   deleteMed: (name: string) => void;
-  addDose: (med: string) => void;
+  addDose: (med: string) => number;
+  deleteEntry: (id: number) => void;
 };
 
-export function MedsScreen({ colors, t, meds, addMed, deleteMed, addDose }: Props) {
+export function MedsScreen({ colors, t, meds, addMed, deleteMed, addDose, deleteEntry }: Props) {
   const [name, setName] = useState('');
-  const [last, setLast] = useState('');
+  const [last, setLast] = useState<{ med: string; id: number } | null>(null);
+  const [asked, setAsked] = useState('');
 
   function add() {
     const clean = name.trim();
@@ -28,21 +30,20 @@ export function MedsScreen({ colors, t, meds, addMed, deleteMed, addDose }: Prop
   }
 
   function take(med: string) {
-    addDose(med);
-    setLast(med);
+    setLast({ med: med, id: addDose(med) });
   }
 
-  function askDelete(med: string) {
-    Alert.alert(t.remove + ' ' + med + '?', '', [
-      { text: t.keep, style: 'cancel' },
-      { text: t.remove, style: 'destructive', onPress: () => deleteMed(med) },
-    ]);
+  function undo() {
+    if (last) {
+      deleteEntry(last.id);
+      setLast(null);
+    }
   }
 
   return (
     <View>
       <Title colors={colors}>{t.meds}</Title>
-      <Note colors={colors}>{last === '' ? t.medsHelp : t.saved + last}</Note>
+      <Note colors={colors}>{last === null ? t.medsHelp : t.saved + last.med}</Note>
       {meds.length > 0 && (
         <Card colors={colors}>
           {meds.map((med) => (
@@ -50,15 +51,28 @@ export function MedsScreen({ colors, t, meds, addMed, deleteMed, addDose }: Prop
               key={med}
               colors={colors}
               title={med}
-              selected={med === last}
+              selected={med === last?.med}
               onPress={() => take(med)}
-              onLongPress={() => askDelete(med)}
+              onLongPress={() => setAsked(med)}
             />
           ))}
         </Card>
       )}
+      {last !== null && <Button colors={colors} title={t.undo} onPress={undo} />}
       <Field colors={colors} value={name} onChange={setName} placeholder={t.medName} />
       <Button colors={colors} title={t.addMed} onPress={add} />
+      <Confirm
+        colors={colors}
+        visible={asked !== ''}
+        title={t.remove + ' ' + asked + '?'}
+        keep={t.keep}
+        remove={t.remove}
+        onKeep={() => setAsked('')}
+        onRemove={() => {
+          deleteMed(asked);
+          setAsked('');
+        }}
+      />
     </View>
   );
 }

@@ -14,6 +14,7 @@ export type Data = {
   background: string;
   textColor: string;
   language: Language;
+  textScale: number; // 1, 1.25 or 1.5
 };
 
 export const startData: Data = {
@@ -22,6 +23,7 @@ export const startData: Data = {
   background: '#262b28',
   textColor: '#ddd8c6',
   language: 'ru',
+  textScale: 1,
 };
 
 export async function load(): Promise<Data> {

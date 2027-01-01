@@ -1,8 +1,9 @@
-import { Alert, Text, View } from 'react-native';
+import { useState } from 'react';
+import { View } from 'react-native';
 import { Colors } from './colors';
 import { Entry } from './storage';
 import { Texts } from './texts';
-import { Card, Note, Row, Title } from './ui';
+import { Card, Confirm, Note, Row, Text, Title } from './ui';
 import { styles } from './DiaryScreen.styles';
 
 type Props = {
@@ -13,6 +14,9 @@ type Props = {
 };
 
 export function DiaryScreen({ colors, t, entries, deleteEntry }: Props) {
+  // entry waiting for delete, null is none
+  const [asked, setAsked] = useState<number | null>(null);
+
   function dayName(time: number) {
     const date = new Date(time);
     const day = new Date();
@@ -24,13 +28,6 @@ export function DiaryScreen({ colors, t, entries, deleteEntry }: Props) {
       return t.yesterday;
     }
     return date.toLocaleDateString(t.locale, { day: 'numeric', month: 'long', year: 'numeric' });
-  }
-
-  function askDelete(id: number) {
-    Alert.alert(t.deleteEntry, '', [
-      { text: t.keep, style: 'cancel' },
-      { text: t.remove, style: 'destructive', onPress: () => deleteEntry(id) },
-    ]);
   }
 
   const days: { name: string; entries: Entry[] }[] = [];
@@ -59,12 +56,26 @@ export function DiaryScreen({ colors, t, entries, deleteEntry }: Props) {
                 title={entry.med ? entry.med : t.pain[entry.pain ?? 0]}
                 right={new Date(entry.id).toLocaleTimeString(t.locale, { hour: '2-digit', minute: '2-digit' })}
                 level={entry.med ? undefined : entry.pain ?? 0}
-                onPress={() => askDelete(entry.id)}
+                onPress={() => setAsked(entry.id)}
               />
             ))}
           </Card>
         </View>
       ))}
+      <Confirm
+        colors={colors}
+        visible={asked !== null}
+        title={t.deleteEntry}
+        keep={t.keep}
+        remove={t.remove}
+        onKeep={() => setAsked(null)}
+        onRemove={() => {
+          if (asked !== null) {
+            deleteEntry(asked);
+          }
+          setAsked(null);
+        }}
+      />
     </View>
   );
 }
