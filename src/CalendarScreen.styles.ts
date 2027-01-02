@@ -84,6 +84,15 @@ export const styles = StyleSheet.create({
     borderRadius: 3
   },
 
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 16 },
+  chip: { borderWidth: 1, borderRadius: 16, minHeight: 48, paddingHorizontal: 16, justifyContent: 'center' },
+  chipText: { fontSize: 16 },
+  picker: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 20, paddingVertical: 8 },
+  part: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  step: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
+  stepText: { fontSize: 22 },
+  time: { fontSize: 26, fontWeight: '600', textAlign: 'center', minWidth: 40 },
+  shade: { flex: 1, justifyContent: 'center', padding: 24 },
   heading: {
     fontSize: 20,
     fontWeight: '600',

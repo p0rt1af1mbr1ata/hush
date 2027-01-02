@@ -7,6 +7,8 @@ export type Entry = {
   pain?: number; // 0, 1, 2 or 3
   med?: string;
   symptom?: number; // index in texts symptoms
+  custom?: string; // own symptom
+  note?: string;
   noTime?: boolean; // added later for a past day
 };
 
@@ -15,6 +17,7 @@ export type NewEntry = Omit<Entry, 'id' | 'noTime'>;
 export type Data = {
   entries: Entry[];
   meds: string[];
+  mySymptoms: string[];
   background: string;
   textColor: string;
   language: Language;
@@ -24,6 +27,7 @@ export type Data = {
 export const startData: Data = {
   entries: [],
   meds: [],
+  mySymptoms: [],
   background: '#262b28',
   textColor: '#ddd8c6',
   language: 'ru',

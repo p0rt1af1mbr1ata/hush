@@ -1,26 +1,19 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { styles } from './CalendarScreen.styles';
-import { Colors } from './colors';
-import { Entry, NewEntry } from './storage';
-import { Texts } from './texts';
-import { Card, Confirm, Note, Row, Text } from './ui';
+import { DayPanel, DayProps, Panel } from './DayPanel';
+import { Entry } from './storage';
+import { Text } from './ui';
 
-type Props = {
-  colors: Colors;
-  t: Texts;
-  entries: Entry[];
-  meds: string[];
-  addEntry: (entry: NewEntry, day: Date) => number;
-  deleteEntry: (id: number) => void;
-};
+type Props = DayProps & { entries: Entry[] };
 
 const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
 
-export function CalendarScreen({ colors, t, entries, meds, addEntry, deleteEntry }: Props) {
+export function CalendarScreen(props: Props) {
+  const { colors, t, entries } = props;
   const today = new Date();
   const [day, setDay] = useState(today);
-  const [asked, setAsked] = useState<number | null>(null);
+  const [panel, setPanel] = useState<Panel>('painTitle');
 
   const year = day.getFullYear();
   const month = day.getMonth();
@@ -44,16 +37,6 @@ export function CalendarScreen({ colors, t, entries, meds, addEntry, deleteEntry
 
   const ofDay = (date: Date) => entries.filter((e) => sameDay(new Date(e.id), date));
   const chosen = ofDay(day);
-  const logged = chosen.filter((e) => e.symptom === undefined);
-
-  function toggle(symptom: number) {
-    const old = chosen.filter((e) => e.symptom === symptom);
-    if (old.length > 0) {
-      deleteEntry(old[0].id);
-    } else {
-      addEntry({ symptom }, day);
-    }
-  }
 
   const date = day.toLocaleDateString(t.locale, { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -70,8 +53,6 @@ export function CalendarScreen({ colors, t, entries, meds, addEntry, deleteEntry
       </Pressable>
     );
   }
-
-  const heading = (title: string) => <Text style={[styles.heading, { color: colors.text }]}>{title}</Text>;
 
   return (
     <View>
@@ -137,66 +118,7 @@ export function CalendarScreen({ colors, t, entries, meds, addEntry, deleteEntry
         })}
       </View>
 
-      {heading(t.painTitle)}
-      <Card colors={colors}>
-        {[3, 2, 1, 0].map((level) => (
-          <Row key={level} colors={colors} title={t.pain[level]} level={level} onPress={() => addEntry({ pain: level }, day)} />
-        ))}
-      </Card>
-
-      {heading(t.symptomsTitle)}
-      <Card colors={colors}>
-        {t.symptoms.map((name, i) => {
-          const on = chosen.some((e) => e.symptom === i);
-          return (
-            <Row key={name} colors={colors} title={name} selected={on} right={on ? '✓' : ''} onPress={() => toggle(i)} />
-          );
-        })}
-      </Card>
-
-      {heading(t.meds)}
-      {meds.length === 0 ? (
-        <Note colors={colors}>{t.noMeds}</Note>
-      ) : (
-        <Card colors={colors}>
-          {meds.map((med) => (
-            <Row key={med} colors={colors} title={med} right="+" onPress={() => addEntry({ med }, day)} />
-          ))}
-        </Card>
-      )}
-
-      {heading(t.logged)}
-      {logged.length === 0 ? (
-        <Note colors={colors}>{t.empty}</Note>
-      ) : (
-        <Card colors={colors}>
-          {logged.map((entry) => (
-            <Row
-              key={entry.id}
-              colors={colors}
-              title={entry.med ?? t.pain[entry.pain ?? 0]}
-              right={entry.noTime ? '' : new Date(entry.id).toLocaleTimeString(t.locale, { hour: '2-digit', minute: '2-digit' })}
-              level={entry.med ? undefined : entry.pain ?? 0}
-              onPress={() => setAsked(entry.id)}
-            />
-          ))}
-        </Card>
-      )}
-
-      <Confirm
-        colors={colors}
-        visible={asked !== null}
-        title={t.deleteEntry}
-        keep={t.keep}
-        remove={t.remove}
-        onKeep={() => setAsked(null)}
-        onRemove={() => {
-          if (asked !== null) {
-            deleteEntry(asked);
-          }
-          setAsked(null);
-        }}
-      />
+      <DayPanel key={day.toDateString()} {...props} day={day} chosen={chosen} panel={panel} setPanel={setPanel} />
     </View>
   );
 }

@@ -8,6 +8,7 @@ import { MedsScreen } from './src/MedsScreen';
 import { SettingsScreen } from './src/SettingsScreen';
 import { Data, Entry, load, NewEntry, save, startData } from './src/storage';
 import { Language, languages } from './src/texts';
+import { Time } from './src/TimePicker';
 import { TodayScreen } from './src/TodayScreen';
 import { styles } from './src/App.styles';
 import { Button, Note, Text, TextScale } from './src/ui';
@@ -44,7 +45,7 @@ export default function App() {
   }, [data, loaded]);
 
   // day is only needed when adding from the calendar
-  function addEntry(fields: NewEntry, day?: Date) {
+  function addEntry(fields: NewEntry, day?: Date, time?: Time) {
     const now = new Date();
     let id = now.getTime();
     let noTime = false;
@@ -53,9 +54,36 @@ export default function App() {
       id = new Date(day.getFullYear(), day.getMonth(), day.getDate(), 12).getTime() + (id % 3600000);
       noTime = true;
     }
+    if (day && time) {
+      id = timeOn(day, time);
+      noTime = false;
+    }
     const entry: Entry = { ...fields, id, ...(noTime && { noTime }) };
     setData((old) => ({ ...old, entries: [entry, ...old.entries].sort((x, y) => y.id - x.id) }));
     return id;
+  }
+
+  // never in the future
+  function timeOn(day: Date, { hour, minute }: Time) {
+    const chosen = new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour, minute).getTime();
+    return Math.min(chosen + (Date.now() % 60000), Date.now());
+  }
+
+  function setTime(id: number, time: Time) {
+    setData((old) => ({
+      ...old,
+      entries: old.entries
+        .map((e) => (e.id === id ? { ...e, id: timeOn(new Date(id), time), noTime: false } : e))
+        .sort((x, y) => y.id - x.id),
+    }));
+  }
+
+  function addSymptom(name: string) {
+    setData({ ...data, mySymptoms: [...data.mySymptoms, name] });
+  }
+
+  function deleteSymptom(name: string) {
+    setData({ ...data, mySymptoms: data.mySymptoms.filter((s) => s !== name) });
   }
 
   const addPain = (pain: number) => addEntry({ pain });
@@ -119,6 +147,12 @@ export default function App() {
                 entries={data.entries}
                 meds={data.meds}
                 addEntry={addEntry}
+                mySymptoms={data.mySymptoms}
+                setTime={setTime}
+                addMed={addMed}
+                deleteMed={deleteMed}
+                addSymptom={addSymptom}
+                deleteSymptom={deleteSymptom}
                 deleteEntry={deleteEntry}
               />
             )}
